@@ -1,0 +1,87 @@
+# Summary
+
+Contributions to IP-2-CloudResource are always appreciated! The only requirement is that any contributions follow the guidelines outlined on this page. If not, it's highly likely your contribution will be turned down, or at least required to be fixed first.
+
+# Application Overview
+
+IP-2-CloudResource (or IP2CR for short) is an application used to connect a given IP address with its associated cloud resource. The user can provide an IP and IP2CR will enumerate the resources in their cloud account and search through for a matching resource.
+
+IP2CR's main tenants are speed and efficiency; optimally, a user should be able to correlate an IP address to a cloud resource in an equal, if not less, amount of time than querying a traditional cloud inventory database. The memory and file size footprint is kept small to limit the resource impact of running this software, especially if running at a large scale.
+
+# Branches
+
+## Active Branches
+
+IP2CR typically has at least two active branches at any given time: the default branch (`main`) and the release branch (`release-{VERSION}`).
+
+## Conventions
+
+All release branches must follow the aforementioned syntax, feature branches must be prefixed with `feature-XX_`, and issue branches prefixed with `issue-XX_`, where `XX` is the issue number.
+
+Examples:
+* `release-v0.0.1`
+* `feature-123_implement-ip-fuzzing`
+* `issue-789_fix-syntax-error-with-ip-cli-flag`
+
+# Submitting New Issues
+
+Feel free to submit a new issue if you believe you've found a bug in IP2CR, would like to suggest a useful feature, or just need general help. Please make sure the respective templates are used.
+
+## Planning Workflow
+
+IP2CR works in a scrum methodology. Work is divided into sprints; these sprints are version-bound, not time-bound as the former seems to fit the development workflow better. Each sprint is created as a milestone, and all issues that are in scope for that version are added to the milestone.
+
+For large efforts, it's suggested to create an "epic" issue and link the individual work units ("stories") in the summary. This helps better organize features and other large changes, and gives a good summary for feature branches to be linked to.
+
+# Style Requirements
+
+## Standards in Use
+
+* Code must comply with golang's [gofmt code style guidelines](https://go.dev/blog/gofmt)
+* In general, [Google's code style guide for Golang](https://google.github.io/styleguide/go) should be followed
+  * Not all code has been written with this in mind and may be in the process of moving towards it
+
+## Directory Structure
+
+The general directory structure of IP2CR is outlined below, and should be followed where possible:
+
+* All non-main code is in the `/src` directory
+* Within the `/src` directory, there are several directories, some of which are standalone packages, while some contain specific groups of packages, including:
+  * `plugin/`: all packages related to cloud service provider plugins, e.g. code for searching/enumerating AWS CloudFront
+  * `svc/`: any standalone, major feature should have its own package within this directory, e.g. IP Fuzzing
+  * `utils/`: any general utility packages, e.g. DNS lookup functionality
+
+# Pull Requests
+
+## Requirements
+
+* PRs merging into `main` branches are required to pass the status checks for:
+  * CodeQL (SAST)
+  * Codecov (Code Coverage)
+  * Successful builds for both `stable` and `oldstable` versions of Go on all supported OS's
+* PRs merging into `release-*` branches are required to pass the status checks for:
+  * CodeQL
+  * Codecov
+  * Successful builds for `stable` version of Go running on the latest version of Ubuntu
+
+## Testing
+
+* All PRs must be submitted with appropriate unit tests
+
+# Releases
+
+## Versioning
+
+[Semantic Versioning](https://semver.org/) is in use.
+
+## Workflow
+
+* Release is added to "Release" page in Github
+* List of changes are added as changelog
+* Compiled binaries for all supported OS's are attached (in compressed formats) as well as associated checksums
+* For large changes, `alpha`, `beta`, and `rc-*` versions may be released
+  * These will be marked as pre-production releases if so
+
+### Tagging
+
+All releases are tagged using the version as a value, e.g. `v0.0.1`. These types of tags are only allowed to be pushed by approved maintainers as they will trigger an automatic release.
