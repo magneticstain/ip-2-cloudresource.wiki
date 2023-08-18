@@ -85,3 +85,14 @@ The general directory structure of IP2CR is outlined below, and should be follow
 ### Tagging
 
 All releases are tagged using the version as a value, e.g. `v0.0.1`. These types of tags are only allowed to be pushed by approved maintainers as they will trigger an automatic release.
+
+## Performing a Release
+
+Initiating a release of IP2CR is relatively simple: we just add a version tag and push. Then CI/CD takes care of the rest.
+
+Example `git` commands for a release:
+
+```bash
+git tag v0.0.3
+git push origin --tags
+```
