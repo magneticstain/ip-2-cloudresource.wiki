@@ -2,11 +2,15 @@
 
 Contributions to IP-2-CloudResource are always appreciated! The only requirement is that any contributions follow the guidelines outlined on this page. If not, it's highly likely your contribution will be turned down, or at least required to be fixed first.
 
+# Mission Statement
+
+IP2CR's main tenants are speed and efficiency; optimally, a user should be able to correlate an IP address to a cloud resource in an equal, if not less, amount of time than querying a traditional cloud inventory database.
+
 # Application Overview
 
 IP-2-CloudResource (or IP2CR for short) is an application used to connect a given IP address with its associated cloud resource. The user can provide an IP and IP2CR will enumerate the resources in their cloud account and search through for a matching resource.
 
-IP2CR's main tenants are speed and efficiency; optimally, a user should be able to correlate an IP address to a cloud resource in an equal, if not less, amount of time than querying a traditional cloud inventory database. The memory and file size footprint is kept small to limit the resource impact of running this software, especially if running at a large scale.
+The memory and file size footprint is kept small to limit the resource impact of running this software, especially if running at a large scale.
 
 # Branches
 
@@ -64,9 +68,10 @@ The general directory structure of IP2CR is outlined below, and should be follow
   * Codecov
   * Successful builds for `stable` version of Go running on the latest version of Ubuntu
 
-## Testing
+# Testing
 
-* All PRs must be submitted with appropriate unit tests
+* All PRs must be submitted with appropriate unit tests, and all new code must have unit tests written for it where possible
+* To test AWS Organizations, you can create two free AWS accounts, [set them up within AWS Organizations with a parent-child relationship](https://docs.aws.amazon.com/accounts/latest/reference/using-orgs.html), and follow [the setup guide](https://github.com/magneticstain/ip-2-cloudresource/wiki/AWS-Organizations-Support-Guide#setup).
 
 # Releases
 
