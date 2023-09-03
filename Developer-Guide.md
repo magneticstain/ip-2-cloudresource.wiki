@@ -93,6 +93,20 @@ All releases are tagged using the version as a value, e.g. `v0.0.1`. These types
 
 ## Performing a Release
 
+### Prep Work
+
+Before deploying a release of IP2CR, there's some prep work that must be done first.
+
+#### Rollbar
+
+There are several Rollbar configurations that must be updated for each release. All of these settings should be in the `initRollbar()` function of `main.go`.
+
+* The `rollbar.SetCodeVersion("<VERSION>")` configuration must be updated to the new version number
+* The `rollbar.SetEnvironment("<ENV>")` configuration should be updated to `production`
+  * During development, this value should be set to `development` 
+
+### Deploy Release
+
 Initiating a release of IP2CR is relatively simple: we just add a version tag and push. Then CI/CD takes care of the rest.
 
 Example `git` commands for a release:
