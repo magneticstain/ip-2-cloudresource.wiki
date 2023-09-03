@@ -99,7 +99,7 @@ Before deploying a release of IP2CR, there's some prep work that must be done fi
 
 #### Rollbar
 
-There are several Rollbar configurations that must be updated for each release. All of these settings should be in the `initRollbar()` function of `main.go`.
+There are several Rollbar configurations that must be updated for each release. All of these settings should be in the `initRollbar()` function of [main.go](https://github.com/magneticstain/ip-2-cloudresource/blob/main/main.go).
 
 * The `rollbar.SetCodeVersion("<VERSION>")` configuration must be updated to the new version number
 * The `rollbar.SetEnvironment("<ENV>")` configuration should be updated to `production`
