@@ -18,7 +18,7 @@ The memory and file size footprint is kept small to limit the resource impact of
 
 IP2CR typically has at least two active branches at any given time: the default branch (`main`) and the release branch (`release-{VERSION}`).
 
-## Conventions
+## Naming Conventions
 
 All release branches must follow the aforementioned syntax, feature branches must be prefixed with `feature-XX_`, and issue branches prefixed with `issue-XX_`, where `XX` is the issue number.
 
@@ -31,7 +31,7 @@ Examples:
 
 Feel free to submit a new issue if you believe you've found a bug in IP2CR, would like to suggest a useful feature, or just need general help. Please make sure the respective templates are used.
 
-## Planning Workflow
+# Planning Workflow
 
 IP2CR works in a scrum methodology. Work is divided into sprints; these sprints are version-bound, not time-bound as the former seems to fit the development workflow better. Each sprint is created as a milestone, and all issues that are in scope for that version are added to the milestone.
 
@@ -54,6 +54,10 @@ The general directory structure of IP2CR is outlined below, and should be follow
   * `plugin/`: all packages related to cloud service provider plugins, e.g. code for searching/enumerating AWS CloudFront
   * `svc/`: any standalone, major feature should have its own package within this directory, e.g. IP Fuzzing
   * `utils/`: any general utility packages, e.g. DNS lookup functionality
+
+## Comments
+
+IP2CR takes a [self-documenting code](https://en.wikipedia.org/wiki/Self-documenting_code) approach to contextual comments. As such, comments should be kept to a minimum. A good way to think about it that comments should be the exception, not the rule.
 
 # Pull Requests
 
