@@ -8,6 +8,7 @@ The following platforms are used as part of the CI/CD process:
 
 * Github Actions
 * CodeQL
+* Codacy
 * Codecov
 * Goreleaser
 
@@ -25,7 +26,7 @@ Golang Versions: `oldstable`, `stable`
 1. Confirm dependencies
 1. Run `govulncheck` to check for known vulnerabilities in used dependencies
 1. Build project binary
-1. Run `golint` for code linting
+1. Run `golangci` for code linting
 1. Run unit tests
 1. Run benchmarks
 1. Upload test coverage data to Codecov
@@ -38,4 +39,4 @@ The process is the same for release branches, but the workflows are only ran on 
 
 The "Release" workflow does exactly that: it runs the code required to perform official releases of IP2CR. It uses the latest version of [https://goreleaser.com/](Goreleaser)'s workflow under the hood with the `release --clean` arguments to automatically generate a new release.
 
-Customizations for goreleaser can be found in the `.goreleaser.yml` config file.
+Customizations for goreleaser can be found in the `.goreleaser.yml` config file. Instructions on how to perform a release can be found in the [Developer Guide](https://github.com/magneticstain/ip-2-cloudresource/wiki/Developer-Guide#releases).
