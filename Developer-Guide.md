@@ -101,6 +101,10 @@ All releases are tagged using the version as a value, e.g. `v0.0.1`. These types
 
 Before deploying a release of IP2CR, there's some prep work that must be done first.
 
+#### Tool Review
+
+Review and fix/triage any remaining findings within developer tools used with IP2CR, including Rollbar, Codecov, and Codacy.
+
 #### Rollbar
 
 There are several Rollbar configurations that must be updated for each release. All of these settings should be in the `initRollbar()` function of [main.go](https://github.com/magneticstain/ip-2-cloudresource/blob/main/main.go).
