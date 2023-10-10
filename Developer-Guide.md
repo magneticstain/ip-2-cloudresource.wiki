@@ -130,3 +130,4 @@ Once the release has completed successfully, there are a few tasks left in order
 1. Update the `rollbar.SetCodeVersion("<VERSION>")` configuration value to the new version number (e.g. `v1.0.0`)
 2. Update the `rollbar.SetEnvironment("<ENV>")` configuration value to `development`
 3. Create a new release branch using the naming conventions described at the top of this document (e.g. `release-v1.0.0`)
+4. Close the milestone for the current release and create a new one for the next release
