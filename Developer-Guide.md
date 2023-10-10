@@ -107,19 +107,26 @@ Review and fix/triage any remaining findings within developer tools used with IP
 
 #### Rollbar
 
-There are several Rollbar configurations that must be updated for each release. All of these settings should be in the `initRollbar()` function of [main.go](https://github.com/magneticstain/ip-2-cloudresource/blob/main/main.go).
+There are Rollbar configurations that must be updated for each release. All of these settings should be in the `initRollbar()` function of [main.go](https://github.com/magneticstain/ip-2-cloudresource/blob/main/main.go).
 
-* The `rollbar.SetCodeVersion("<VERSION>")` configuration must be updated to the new version number
 * The `rollbar.SetEnvironment("<ENV>")` configuration should be updated to `production`
-  * During development, this value should be set to `development` 
 
 ### Deploy Release
 
 Initiating a release of IP2CR is relatively simple: we just add a version tag and push. Then CI/CD takes care of the rest.
 
-Example `git` commands for a release:
+You can use this on-liner and enter the version number to easily execute the needed `git` commands:
 
 ```bash
-git tag v0.0.3
-git push origin --tags
+read -p "VERSION (e.g. v1.0.0): " APP_VER && \
+  git tag "${APP_VER}" && \
+  git push origin --tags
 ```
+
+### Post-Release
+
+Once the release has completed successfully, there are a few tasks left in order to prepare for the next release.
+
+1. Update the `rollbar.SetCodeVersion("<VERSION>")` configuration value to the new version number (e.g. `v1.0.0`)
+2. Update the `rollbar.SetEnvironment("<ENV>")` configuration value to `development`
+3. Create a new release branch using the naming conventions described at the top of this document (e.g. `release-v1.0.0`)
