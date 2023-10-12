@@ -111,6 +111,26 @@ There are Rollbar configurations that must be updated for each release. All of t
 
 * The `rollbar.SetEnvironment("<ENV>")` configuration should be updated to `production`
 
+#### Update Version in "Commits Since..." Badge
+
+In the README, there is a badge that indicates the number of commits made since a given release. Since we're making a new release, we're need to update that with the version number of the new release. To do that, you can update the version number at the end of the URL.
+
+An example of moving from `v1.0.0`:
+
+```markdown
+![GitHub commits since latest release (by SemVer including pre-releases)](https://img.shields.io/github/commits-since/magneticstain/ip-2-cloudresource/v1.0.0)
+```
+
+to `v1.0.1`:
+
+```markdown
+![GitHub commits since latest release (by SemVer including pre-releases)](https://img.shields.io/github/commits-since/magneticstain/ip-2-cloudresource/v1.0.1)
+```
+
+[Here is a code reference to it in the README](https://github.com/magneticstain/ip-2-cloudresource/blob/ce3241c10daab59b4c8307b57551fea1f253f5da/README.md?plain=1#L10). And this is how it's rendered with the version set to `1.0.0`:
+
+![GitHub commits since latest release (by SemVer including pre-releases)](https://img.shields.io/github/commits-since/magneticstain/ip-2-cloudresource/v1.0.0)
+
 ### Deploy Release
 
 Initiating a release of IP2CR is relatively simple: we just add a version tag and push. Then CI/CD takes care of the rest.
