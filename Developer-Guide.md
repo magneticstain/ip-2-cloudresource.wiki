@@ -101,6 +101,10 @@ All releases are tagged using the version as a value, e.g. `v0.0.1`. These types
 
 Before deploying a release of IP2CR, there's some prep work that must be done first.
 
+#### Dependency Update
+
+All DependencyBot Pull Requests to update application dependencies should be merged, tested, and closed to ensure that IP2CR has the most up-to-date dependencies included with it upon release.
+
 #### Tool Review
 
 Review and fix/triage any remaining findings within developer tools used with IP2CR, including Rollbar, Codecov, and Codacy.
@@ -151,3 +155,4 @@ Once the release has completed successfully, there are a few tasks left in order
 2. Update the `rollbar.SetEnvironment("<ENV>")` configuration value to `development`
 3. Create a new release branch using the naming conventions described at the top of this document (e.g. `release-v1.0.0`)
 4. Close the milestone for the current release and create a new one for the next release
+5. Archive all Issues in the "Done" column of [the IP2CR project board](https://github.com/users/magneticstain/projects/4/views/1).
