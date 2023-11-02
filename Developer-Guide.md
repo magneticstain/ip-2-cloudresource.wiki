@@ -107,7 +107,7 @@ All DependencyBot Pull Requests to update application dependencies should be mer
 
 #### Tool Review
 
-Review and fix/triage any remaining findings within developer tools used with IP2CR, including Rollbar, Codecov, and Codacy.
+Review and fix/triage any remaining findings within developer tools used with IP2CR, including Rollbar, and Codacy.
 
 #### Rollbar
 
