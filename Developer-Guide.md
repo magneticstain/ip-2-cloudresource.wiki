@@ -151,8 +151,8 @@ read -p "VERSION (e.g. v1.0.0): " APP_VER && \
 
 Once the release has completed successfully, there are a few tasks left in order to prepare for the next release.
 
+1. Create a new release branch using the naming conventions described at the top of this document (e.g. `release-v1.0.0`)
+1. Close the milestone for the current release and create a new one for the next release
+1. Archive all Issues in the "Done" column of [the IP2CR project board](https://github.com/users/magneticstain/projects/4/views/1).
 1. Update the `rollbar.SetCodeVersion("<VERSION>")` configuration value to the new version number (e.g. `v1.0.0`)
-2. Update the `rollbar.SetEnvironment("<ENV>")` configuration value to `development`
-3. Create a new release branch using the naming conventions described at the top of this document (e.g. `release-v1.0.0`)
-4. Close the milestone for the current release and create a new one for the next release
-5. Archive all Issues in the "Done" column of [the IP2CR project board](https://github.com/users/magneticstain/projects/4/views/1).
+1. Update the `rollbar.SetEnvironment("<ENV>")` configuration value to `development`
