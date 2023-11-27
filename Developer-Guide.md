@@ -4,7 +4,7 @@ Contributions to IP-2-CloudResource are always appreciated! The only requirement
 
 # Mission Statement
 
-IP2CR's main tenants are speed and efficiency; optimally, a user should be able to correlate an IP address to a cloud resource in an equal, if not less, amount of time than querying a traditional cloud inventory database.
+IP2CR's main tenants are speed and ease-of-use; optimally, a user should be able to correlate an IP address to a cloud resource in an equal, if not less, amount of time than querying a traditional cloud inventory database. Everything that can be reasonably done to support users in doing that should be done.
 
 # Application Overview
 
