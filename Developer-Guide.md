@@ -101,10 +101,6 @@ All releases are tagged using the version as a value, e.g. `v0.0.1`. These types
 
 Before deploying a release of IP2CR, there's some prep work that must be done first.
 
-#### Dependency Update
-
-All DependencyBot Pull Requests to update application dependencies should be merged, tested, and closed to ensure that IP2CR has the most up-to-date dependencies included with it upon release.
-
 #### Tool Review
 
 Review and fix/triage any remaining findings within developer tools used with IP2CR, including Rollbar, and Codacy.
@@ -134,6 +130,14 @@ to `v1.0.1`:
 [Here is a code reference to it in the README](https://github.com/magneticstain/ip-2-cloudresource/blob/ce3241c10daab59b4c8307b57551fea1f253f5da/README.md?plain=1#L10). And this is how it's rendered with the version set to `1.0.0`:
 
 ![GitHub commits since latest release (by SemVer including pre-releases)](https://img.shields.io/github/commits-since/magneticstain/ip-2-cloudresource/v1.0.0)
+
+#### Release Branch Merge
+
+At this point, the release branch should be merged with the `main` branch.
+
+#### Dependency Update
+
+After merging to `main`, all DependencyBot Pull Requests to update application dependencies should be merged, tested, and closed to ensure that IP2CR has the most up-to-date dependencies included with it upon release.
 
 ### Deploy Release
 
