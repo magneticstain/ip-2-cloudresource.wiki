@@ -160,3 +160,4 @@ Once the release has completed successfully, there are a few tasks left in order
 1. Archive all Issues in the "Done" column of [the IP2CR project board](https://github.com/users/magneticstain/projects/4/views/1).
 1. Update the `rollbar.SetCodeVersion("<VERSION>")` configuration value to the new version number (e.g. `v1.0.0`)
 1. Update the `rollbar.SetEnvironment("<ENV>")` configuration value to `development`
+1. If needed, update [the "Supported Versions" section of the security policy](https://github.com/magneticstain/ip-2-cloudresource?tab=security-ov-file#supported-versions) to reflect the new version
