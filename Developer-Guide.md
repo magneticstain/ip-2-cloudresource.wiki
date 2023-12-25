@@ -158,6 +158,6 @@ Once the release has completed successfully, there are a few tasks left in order
 1. Create a new release branch using the naming conventions described at the top of this document (e.g. `release-v1.0.0`)
 1. Close the milestone for the current release and create a new one for the next release
 1. Archive all Issues in the "Done" column of [the IP2CR project board](https://github.com/users/magneticstain/projects/4/views/1).
-1. Update the `rollbar.SetCodeVersion("<VERSION>")` configuration value to the new version number (e.g. `v1.0.0`)
-1. Update the `rollbar.SetEnvironment("<ENV>")` configuration value to `development`
+1. Update [the APP_VER value](https://github.com/magneticstain/ip-2-cloudresource/blob/5fe9b63f28e41cbd7e271f96301321c659abdc28/main.go#L19) to the new version number (e.g. `v1.0.0`)
+1. Update [the `rollbar.SetEnvironment("<ENV>")` configuration value](https://github.com/magneticstain/ip-2-cloudresource/blob/5fe9b63f28e41cbd7e271f96301321c659abdc28/src/utils/utils.go#L16) to `development`
 1. If needed, update [the "Supported Versions" section of the security policy](https://github.com/magneticstain/ip-2-cloudresource?tab=security-ov-file#supported-versions) to reflect the new version
