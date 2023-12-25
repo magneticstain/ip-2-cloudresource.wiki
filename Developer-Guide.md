@@ -107,7 +107,7 @@ Review and fix/triage any remaining findings within developer tools used with IP
 
 #### Rollbar
 
-There are Rollbar configurations that must be updated for each release. All of these settings should be in the `initRollbar()` function of [main.go](https://github.com/magneticstain/ip-2-cloudresource/blob/main/main.go).
+There are Rollbar configurations that must be updated for each release. All of these settings should be in the `initRollbar()` function of [utils.go](https://github.com/magneticstain/ip-2-cloudresource/blob/main/src/utils/utils.go#L16).
 
 * The `rollbar.SetEnvironment("<ENV>")` configuration should be updated to `production`
 
