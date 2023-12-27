@@ -63,7 +63,7 @@ IP2CR takes a [self-documenting code](https://en.wikipedia.org/wiki/Self-documen
 
 ## Signed Commits
 
-It's **highly recommended** to sign your commits if you plan on contributing to IP2CR. This will likely be required as part of branch protection rules in the future.
+It's **highly recommended** to [sign your commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits) if you plan on contributing to IP2CR. This will likely be required as part of branch protection rules in the future.
 
 # Pull Requests
 
@@ -159,7 +159,7 @@ read -p "VERSION (e.g. v1.0.0): " APP_VER && \
   git push origin --tags
 ```
 
-If you use signed commits:
+If you use [signed commits/tags](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-tags):
 
 ```bash
 read -p "VERSION (e.g. v1.0.0): " APP_VER && \
