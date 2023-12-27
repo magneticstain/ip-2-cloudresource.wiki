@@ -49,8 +49,8 @@ For large efforts, it's suggested to create an "epic" issue and link the individ
 
 The general directory structure of IP2CR is outlined below, and should be followed where possible:
 
-* All non-main code is in the `/src` directory
-* Within the `/src` directory, there are several directories, some of which are standalone packages, while some contain specific groups of packages, including:
+* All packages are in the root directory
+* Within the root directory, there are several child directories, some of which are standalone packages, while some contain specific groups of packages, including:
   * `plugin/`: all packages related to cloud service provider plugins, e.g. code for searching/enumerating AWS CloudFront
   * `svc/`: any standalone, major feature should have its own package within this directory, e.g. IP Fuzzing
   * `utils/`: any general utility packages, e.g. DNS lookup functionality
@@ -59,23 +59,31 @@ The general directory structure of IP2CR is outlined below, and should be follow
 
 IP2CR takes a [self-documenting code](https://en.wikipedia.org/wiki/Self-documenting_code) approach to contextual comments. As such, comments should be kept to a minimum. A good way to think about it that comments should be the exception, not the rule.
 
+# Commits
+
+## Signed Commits
+
+It's **highly recommended** to sign your commits if you plan on contributing to IP2CR. This will likely be required as part of branch protection rules in the future.
+
 # Pull Requests
 
 ## Requirements
 
+Both `main` and `release` branches require PRs and cannot be committed to directly.
+
 * PRs merging into `main` branches are required to pass the status checks for:
   * CodeQL (SAST)
-  * Codecov (Code Coverage)
+  * Codacy (Code Coverage and SAST)
   * Successful builds for both `stable` and `oldstable` versions of Go on all supported OS's
 * PRs merging into `release-*` branches are required to pass the status checks for:
-  * CodeQL
-  * Codecov
+  * Codacy
   * Successful builds for `stable` version of Go running on the latest version of Ubuntu
 
 # Testing
 
 * All PRs must be submitted with appropriate unit tests, and all new code must have unit tests written for it where possible
 * To test AWS Organizations, you can create two free AWS accounts, [set them up within AWS Organizations with a parent-child relationship](https://docs.aws.amazon.com/accounts/latest/reference/using-orgs.html), and follow [the setup guide](https://github.com/magneticstain/ip-2-cloudresource/wiki/AWS-Organizations-Support-Guide#setup).
+* Codacy calculates the test coverage of the code being modified as the `diff coverage`; this value should be available via the respective status check or inline PR decoration
 
 # Releases
 
@@ -148,6 +156,14 @@ You can use this on-liner and enter the version number to easily execute the nee
 ```bash
 read -p "VERSION (e.g. v1.0.0): " APP_VER && \
   git tag "${APP_VER}" && \
+  git push origin --tags
+```
+
+If you use signed commits:
+
+```bash
+read -p "VERSION (e.g. v1.0.0): " APP_VER && \
+  git tag -S "${APP_VER}" && \
   git push origin --tags
 ```
 
