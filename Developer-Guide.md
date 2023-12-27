@@ -85,6 +85,16 @@ Both `main` and `release` branches require PRs and cannot be committed to direct
 * To test AWS Organizations, you can create two free AWS accounts, [set them up within AWS Organizations with a parent-child relationship](https://docs.aws.amazon.com/accounts/latest/reference/using-orgs.html), and follow [the setup guide](https://github.com/magneticstain/ip-2-cloudresource/wiki/AWS-Organizations-Support-Guide#setup).
 * Codacy calculates the test coverage of the code being modified as the `diff coverage`; this value should be available via the respective status check or inline PR decoration
 
+# Development Workflow
+
+The following workflow should be followed when committing and merging code.
+
+1. If working on a major issue, create a new feature branch (see above for naming conventions)
+1. Create a new issue branch
+1. Write your code and submit a PR
+1. If accepted, the PR will be merged into the current release branch
+1. Once a release is ready to be cut, a maintainer will merge the release branch into `main` and perform the release steps below
+
 # Releases
 
 ## Versioning
