@@ -71,13 +71,13 @@ It's **highly recommended** to [sign your commits](https://docs.github.com/en/au
 
 Both `main` and `release` branches require PRs and cannot be committed to directly.
 
+* PRs merging into `release-*` branches are required to pass the status checks for:
+  * Codacy
+  * Successful builds for `stable` version of Go running on the latest version of Ubuntu
 * PRs merging into `main` branches are required to pass the status checks for:
   * CodeQL (SAST)
   * Codacy (Code Coverage and SAST)
   * Successful builds for both `stable` and `oldstable` versions of Go on all supported OS's
-* PRs merging into `release-*` branches are required to pass the status checks for:
-  * Codacy
-  * Successful builds for `stable` version of Go running on the latest version of Ubuntu
 
 # Testing
 
