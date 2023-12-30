@@ -105,13 +105,37 @@ The following workflow should be followed when committing and merging code.
 
 * Release is added to "Release" page in Github
 * List of changes are added as changelog
-* Compiled binaries for all supported OS's are attached (in compressed formats) as well as associated checksums
+* Compiled binaries for all supported OS's are attached (in compressed formats) as well as associated checksums and SLSA provenance
 * For large changes, `alpha`, `beta`, and `rc-*` versions may be released
   * These will be marked as pre-production releases if so
 
 ### Tagging
 
 All releases are tagged using the version as a value, e.g. `v0.0.1`. These types of tags are only allowed to be pushed by approved maintainers as they will trigger an automatic release.
+
+### SLSA
+
+With Issue #344, [the SLSA framework](https://slsa.dev/) was implemented at [Level 3 specifications](https://slsa.dev/spec/v1.0/levels#build-l3-hardened-builds) in order to [improve and harden build pipeline security](https://slsa.dev/spec/v1.0/threats-overview). It's recommended to read the docs, but in a nutshell, this means that a metadata file is generated that allows all artifact builds will be cryptographically verifiable.
+
+#### How Is The Provenance Generated?
+
+[The provenance file](https://slsa.dev/spec/v1.0/distributing-provenance) is generated post-build using [the slsa-github-generator Github Actions plugin](https://github.com/slsa-framework/slsa-github-generator). This job is run as part of the `release` build workflow.
+
+#### How Is The Provenance Generated?
+
+You can use [the `slsa-verifier` tool](https://github.com/slsa-framework/slsa-verifier?tab=readme-ov-file#artifacts). The docs outline all of the available options, but you can use the bash one-liner below to verify a given release. The one-liner assumes the `slsa-verifier` tool has been installed and is in the current path:
+
+```bash
+read -p "VERSION (e.g. v1.0.0): " APP_VER && \
+  wget -q https://github.com/magneticstain/ip-2-cloudresource/releases/download/${APP_VER}/ip-2-cloudresource_Linux_x86_64_${APP_VER}.tar.gz -O /tmp/ip-2-cloudresource.tar.gz && \
+  wget -q https://github.com/magneticstain/ip-2-cloudresource/releases/download/${APP_VER}/multiple.intoto.jsonl -O /tmp/ip2cr_slsa_provenance.intoto.jsonl && \
+  slsa-verifier verify-artifact /tmp/ip-2-cloudresource.tar.gz \
+  --provenance-path /tmp/ip2cr_slsa_provenance.intoto.jsonl \
+  --source-uri github.com/magneticstain/ip-2-cloudresource \
+  --source-tag ${APP_VER}
+```
+
+You should see a `PASS` or `FAIL` message displayed once verification is complete.
 
 ## Performing a Release
 
