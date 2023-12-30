@@ -173,7 +173,7 @@ If you use [signed commits/tags](https://docs.github.com/en/authentication/manag
 
 ```bash
 read -p "VERSION (e.g. v1.0.0): " APP_VER && \
-  git tag -S "${APP_VER}" && \
+  git tag -s "${APP_VER}" && \
   git push origin --tags
 ```
 
