@@ -121,7 +121,7 @@ With Issue #344, [the SLSA framework](https://slsa.dev/) was implemented at [Lev
 
 [The provenance file](https://slsa.dev/spec/v1.0/distributing-provenance) is generated post-build using [the slsa-github-generator Github Actions plugin](https://github.com/slsa-framework/slsa-github-generator). This job is run as part of the `release` build workflow.
 
-#### How Is The Provenance Generated?
+#### How Is The Provenance Verified?
 
 You can use [the `slsa-verifier` tool](https://github.com/slsa-framework/slsa-verifier?tab=readme-ov-file#artifacts). The docs outline all of the available options, but you can use the bash one-liner below to verify a given release. The one-liner assumes the `slsa-verifier` tool has been installed and is in the current path:
 
