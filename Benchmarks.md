@@ -174,3 +174,5 @@ time ./ip2cr --ipaddr 54.85.145.114 --ip-fuzzing=false --adv-ip-fuzzing=false --
 * Additional test machines needed
 * Only single run used
   * Additional runs should be performed and then the results averaged for the final run time result
+* More standardized test environment
+  * Optimally, these tests would be ran on various sized cloud instances using the same image
