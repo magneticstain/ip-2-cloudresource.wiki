@@ -34,7 +34,7 @@ Latest version of `time` on each machine is run with the compiled binary of the 
 
 ## Single AWS Account
 
-### IP Fuzzing Enabled
+### Basic Search
 
 #### Parameters
 
@@ -80,6 +80,21 @@ time ./ip2cr --ipaddr 54.85.145.114 --ip-fuzzing=false --adv-ip-fuzzing=false --
 | Machine 2 | `0.275s` |
 
 ## Multiple AWS Accounts (Org Search)
+
+### Basic Search
+
+#### Parameters
+
+```bash
+time ./ip2cr --ipaddr 54.85.145.114 --org-search
+```
+
+#### Results
+
+| Machine | Runtime |
+| ------- | ----------------- |
+| Machine 1 | `0m3.705s` |
+| Machine 2 | `2.774s` |
 
 ### IP Fuzzing Disabled
 
