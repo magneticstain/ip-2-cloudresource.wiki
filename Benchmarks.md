@@ -1,6 +1,6 @@
 # Summary
 
-This document outlines the results of various benchmarks performed on IP2Cr in miscellaneous use cases. These will be updated from time-to-time as needed.
+This document outlines the results of various benchmarks performed on IP2CR in miscellaneous use cases. These will be updated from time-to-time as needed.
 
 # Benchmarks 
 
