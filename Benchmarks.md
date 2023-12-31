@@ -27,10 +27,10 @@ Latest version of `time` on each machine is run with the compiled binary of the 
 
 | **Type (PC/Mac)** | Mac |
 | --- | --- |
-| CPU | |
-| Memory | |
-| OS | |
-| Number of Cloud Accounts | |
+| CPU | `2.6 GHz 6-Core Intel Core i7` |
+| Memory | `16 Gb` |
+| OS | `Ventura 13.6.1` |
+| Number of Cloud Accounts | ~110 |
 
 ## Single AWS Account
 
@@ -47,7 +47,7 @@ time ./ip2cr --ipaddr 54.85.145.114
 | Machine | Runtime |
 | ------- | ----------------- |
 | Machine 1 | `0m1.263s` |
-| Machine 2 | `` |
+| Machine 2 | `0.988s` |
 
 ### IP Fuzzing Disabled
 
@@ -62,7 +62,7 @@ time ./ip2cr --ipaddr 54.85.145.114 --ip-fuzzing=false --adv-ip-fuzzing=false
 | Machine | Runtime |
 | ------- | ----------------- |
 | Machine 1 | `0m1.195s` |
-| Machine 2 | `` |
+| Machine 2 | `0.661s` |
 
 ### IP Fuzzing Disabled, Service Specified
 
@@ -77,7 +77,7 @@ time ./ip2cr --ipaddr 54.85.145.114 --ip-fuzzing=false --adv-ip-fuzzing=false --
 | Machine | Runtime |
 | ------- | ----------------- |
 | Machine 1 | `0m1.132s` |
-| Machine 2 | `` |
+| Machine 2 | `0.275s` |
 
 ## Multiple AWS Accounts (Org Search)
 
@@ -94,7 +94,7 @@ time ./ip2cr --ipaddr 54.85.145.114 --ip-fuzzing=false --adv-ip-fuzzing=false --
 | Machine | Runtime |
 | ------- | ----------------- |
 | Machine 1 | `0m3.705s` |
-| Machine 2 | `` |
+| Machine 2 | `2.774s` |
 
 ### IP Fuzzing Disabled, Service Specified
 
@@ -109,7 +109,7 @@ time ./ip2cr --ipaddr 54.85.145.114 --ip-fuzzing=false --adv-ip-fuzzing=false --
 | Machine | Runtime |
 | ------- | ----------------- |
 | Machine 1 | `0m2.376s` |
-| Machine 2 | `` |
+| Machine 2 | `2.547s` |
 
 ### IP Fuzzing Disabled, Service Specified, AWS Orgs OU Specified
 
@@ -124,7 +124,7 @@ time ./ip2cr --ipaddr 54.85.145.114 --ip-fuzzing=false --adv-ip-fuzzing=false --
 | Machine | Runtime |
 | ------- | ----------------- |
 | Machine 1 | `0m2.922s` |
-| Machine 2 | `` |
+| Machine 2 | `1.731s` |
 
 ### IP Fuzzing Disabled, Service Specified, AWS Orgs OU Specified, Network Mapping Enabled
 
@@ -147,4 +147,4 @@ time ./ip2cr --ipaddr 54.85.145.114 --ip-fuzzing=false --adv-ip-fuzzing=false --
 | Machine | Runtime |
 | ------- | ----------------- |
 | Machine 1 | (EC2) `0m2.967s` , (ALB) `0m3.222s` |
-| Machine 2 | (EC2) `` , (ALB) `` |
+| Machine 2 | (EC2) `1.559s` , (ALB) `1.916s` |
