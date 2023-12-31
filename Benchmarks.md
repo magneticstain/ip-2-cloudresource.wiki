@@ -2,15 +2,18 @@
 
 This document outlines the results of various benchmarks performed on IP2CR in miscellaneous use cases. These will be updated from time-to-time as needed.
 
-# Benchmarks 
+## Testing Procedures
+
+Latest version of `time` on each machine is run with the compiled binary of the specified test version.
 
 ## Version Tested
 
 `v1.2.0`
 
-## Testing Procedures
+## Target Resources
 
-Latest version of `time` on each machine is run with the compiled binary of the specified test version.
+Primary: EC2 instance in `us-east-1` on AWS
+Secondary: ALB pointing to EC2 instance in `us-east-1` on AWS
 
 ## Test Machines
 
@@ -93,7 +96,7 @@ time ./ip2cr --ipaddr 54.85.145.114 --org-search
 
 | Machine | Runtime |
 | ------- | ----------------- |
-| Machine 1 | `0m3.705s` |
+| Machine 1 | `` |
 | Machine 2 | `2.774s` |
 
 ### IP Fuzzing Disabled
