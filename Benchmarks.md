@@ -97,7 +97,7 @@ time ./ip2cr --ipaddr 54.85.145.114 --org-search
 | Machine | Runtime |
 | ------- | ----------------- |
 | Machine 1 | `` |
-| Machine 2 | `2.774s` |
+| Machine 2 | `3.182s` |
 
 ### IP Fuzzing Disabled
 
