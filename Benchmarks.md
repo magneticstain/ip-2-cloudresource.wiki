@@ -96,7 +96,7 @@ time ./ip2cr --ipaddr 54.85.145.114 --org-search
 
 | Machine | Runtime |
 | ------- | ----------------- |
-| Machine 1 | `` |
+| Machine 1 | `0m1.660s` |
 | Machine 2 | `3.182s` |
 
 ### IP Fuzzing Disabled
@@ -111,7 +111,7 @@ time ./ip2cr --ipaddr 54.85.145.114 --ip-fuzzing=false --adv-ip-fuzzing=false --
 
 | Machine | Runtime |
 | ------- | ----------------- |
-| Machine 1 | `0m3.705s` |
+| Machine 1 | `0m2.867s` |
 | Machine 2 | `2.774s` |
 
 ### IP Fuzzing Disabled, Service Specified
@@ -126,7 +126,7 @@ time ./ip2cr --ipaddr 54.85.145.114 --ip-fuzzing=false --adv-ip-fuzzing=false --
 
 | Machine | Runtime |
 | ------- | ----------------- |
-| Machine 1 | `0m2.376s` |
+| Machine 1 | `0m2.696s` |
 | Machine 2 | `2.547s` |
 
 ### IP Fuzzing Disabled, Service Specified, AWS Orgs OU Specified
@@ -141,7 +141,7 @@ time ./ip2cr --ipaddr 54.85.145.114 --ip-fuzzing=false --adv-ip-fuzzing=false --
 
 | Machine | Runtime |
 | ------- | ----------------- |
-| Machine 1 | `0m2.922s` |
+| Machine 1 | `0m2.150s` |
 | Machine 2 | `1.731s` |
 
 ### IP Fuzzing Disabled, Service Specified, AWS Orgs OU Specified, Network Mapping Enabled
@@ -164,5 +164,5 @@ time ./ip2cr --ipaddr 54.85.145.114 --ip-fuzzing=false --adv-ip-fuzzing=false --
 
 | Machine | Runtime |
 | ------- | ----------------- |
-| Machine 1 | (EC2) `0m2.967s` , (ALB) `0m3.222s` |
+| Machine 1 | (EC2) `0m2.875s` , (ALB) `0m3.942s` |
 | Machine 2 | (EC2) `1.559s` , (ALB) `1.916s` |
