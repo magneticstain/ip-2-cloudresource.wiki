@@ -38,6 +38,10 @@ Latest version of `time` on each machine is run with the compiled binary of the 
 
 #### Parameters
 
+```bash
+time ./ip2cr --ipaddr 54.85.145.114
+```
+
 #### Results
 
 | Machine | Runtime |
@@ -49,6 +53,10 @@ Latest version of `time` on each machine is run with the compiled binary of the 
 
 #### Parameters
 
+```bash
+time ./ip2cr --ipaddr 54.85.145.114 --ip-fuzzing=false --adv-ip-fuzzing=false
+```
+
 #### Results
 
 | Machine | Runtime |
@@ -59,6 +67,10 @@ Latest version of `time` on each machine is run with the compiled binary of the 
 ### IP Fuzzing Disabled, Service Specified
 
 #### Parameters
+
+```bash
+time ./ip2cr --ipaddr 54.85.145.114 --ip-fuzzing=false --adv-ip-fuzzing=false --svc=ec2
+```
 
 #### Results
 
@@ -73,6 +85,10 @@ Latest version of `time` on each machine is run with the compiled binary of the 
 
 #### Parameters
 
+```bash
+time ./ip2cr --ipaddr 54.85.145.114 --ip-fuzzing=false --adv-ip-fuzzing=false --org-search
+```
+
 #### Results
 
 | Machine | Runtime |
@@ -83,6 +99,10 @@ Latest version of `time` on each machine is run with the compiled binary of the 
 ### IP Fuzzing Disabled, Service Specified
 
 #### Parameters
+
+```bash
+time ./ip2cr --ipaddr 54.85.145.114 --ip-fuzzing=false --adv-ip-fuzzing=false --org-search --svc=ec2
+```
 
 #### Results
 
@@ -95,6 +115,10 @@ Latest version of `time` on each machine is run with the compiled binary of the 
 
 #### Parameters
 
+```bash
+time ./ip2cr --ipaddr 54.85.145.114 --ip-fuzzing=false --adv-ip-fuzzing=false --org-search --svc=ec2 --org-search-ou-id=ou-xxxx-xxxxxxx
+```
+
 #### Results
 
 | Machine | Runtime |
@@ -105,6 +129,18 @@ Latest version of `time` on each machine is run with the compiled binary of the 
 ### IP Fuzzing Disabled, Service Specified, AWS Orgs OU Specified, Network Mapping Enabled
 
 #### Parameters
+
+##### EC2
+
+```bash
+time ./ip2cr --ipaddr 54.85.145.114 --ip-fuzzing=false --adv-ip-fuzzing=false --org-search --svc=ec2 --org-search-ou-id=ou-xxxx-xxxxxxx --network-mapping
+```
+
+##### ALB
+
+```bash
+time ./ip2cr --ipaddr 54.85.145.114 --ip-fuzzing=false --adv-ip-fuzzing=false --org-search --svc=elbv2 --org-search-ou-id=ou-xxxx-xxxxxxx --network-mapping
+```
 
 #### Results
 
