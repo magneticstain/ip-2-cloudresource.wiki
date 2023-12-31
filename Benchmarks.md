@@ -2,7 +2,7 @@
 
 This document outlines the results of various benchmarks performed on IP2CR in miscellaneous use cases. These will be updated from time-to-time as needed.
 
-## Testing Procedures
+# Testing Procedures
 
 Latest version of `time` on each machine is run with the compiled binary of the specified test version.
 
@@ -34,6 +34,8 @@ Secondary: ALB pointing to EC2 instance in `us-east-1` on AWS
 | Memory | `16 Gb` |
 | OS | `Ventura 13.6.1` |
 | Number of Cloud Accounts | ~110 |
+
+# Data
 
 ## Single AWS Account
 
@@ -166,3 +168,9 @@ time ./ip2cr --ipaddr 54.85.145.114 --ip-fuzzing=false --adv-ip-fuzzing=false --
 | ------- | ----------------- |
 | Machine 1 | (EC2) `0m2.875s` , (ALB) `0m3.942s` |
 | Machine 2 | (EC2) `1.559s` , (ALB) `1.916s` |
+
+# Improvements & Future Work
+
+* Additional test machines needed
+* Only single run used
+  * Additional runs should be performed and then the results averaged for the final run time result
