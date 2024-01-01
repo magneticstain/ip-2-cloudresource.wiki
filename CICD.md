@@ -4,13 +4,21 @@ IP-2-CloudResources has several stages to its CI/CD workflow, all of which are l
 
 # Platforms and Tools
 
-The following platforms are used as part of the CI/CD process:
+The following platforms are used as part of the CI/CD process.
+
+## Deployments
 
 * Github Actions
+* Goreleaser
+
+## Code Quality, Coverage, and Security
+
 * CodeQL
 * Codacy
-* Codecov
-* Goreleaser
+
+## Crash Analytics
+
+* Rollbar
 
 # Workflows
 
@@ -29,7 +37,7 @@ Golang Versions: `oldstable`, `stable`
 1. Run `golangci` for code linting
 1. Run unit tests
 1. Run benchmarks
-1. Upload test coverage data to Codecov
+1. Upload test coverage data to Codacy
 
 ### Release Branch
 
