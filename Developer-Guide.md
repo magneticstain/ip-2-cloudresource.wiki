@@ -79,6 +79,10 @@ Both `main` and `release` branches require PRs and cannot be committed to direct
   * Codacy (Code Coverage and SAST)
   * Successful builds for both `stable` and `oldstable` versions of Go on all supported OS's
 
+## Submitting Third-Party PRs
+
+If you are looking to contribute to IP2CR and have your code ready to merge, submit a new PR for consideration. You should aim to merge your PR into the latest release branch (see naming conventions above).
+
 # Testing
 
 * All PRs must be submitted with appropriate unit tests, and all new code must have unit tests written for it where possible
