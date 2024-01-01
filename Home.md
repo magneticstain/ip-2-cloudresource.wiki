@@ -20,3 +20,7 @@ If you're interested in contributing to IP2CR, first: thank you! Any contributio
 * [Developer Guide](https://github.com/magneticstain/ip-2-cloudresource/wiki/Developer-Guide)
 * [CICD](https://github.com/magneticstain/ip-2-cloudresource/wiki/CICD)
 * [Creating Test Resources](https://github.com/magneticstain/ip-2-cloudresource?tab=readme-ov-file#testingdemo)
+
+# Security Issues
+
+If you identify any security issues with IP2CR, please disclose them in accordance with [the security policy](https://github.com/magneticstain/ip-2-cloudresource?tab=security-ov-file).
