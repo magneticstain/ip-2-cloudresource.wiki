@@ -8,17 +8,17 @@ The following platforms are used as part of the CI/CD process.
 
 ## Deployments
 
-* Github Actions
-* Goreleaser
+* [Github Actions](https://docs.github.com/en/actions)
+* [Goreleaser](https://goreleaser.com/)
 
 ## Code Quality, Coverage, and Security
 
-* CodeQL
-* Codacy
+* [CodeQL](https://codeql.github.com/docs/)
+* [Codacy](https://docs.codacy.com/)
 
 ## Crash Analytics
 
-* Rollbar
+* [Rollbar](https://docs.rollbar.com/docs)
 
 # Workflows
 
