@@ -75,6 +75,55 @@ IP2CR takes a [self-documenting code](https://en.wikipedia.org/wiki/Self-documen
 
 # Commits
 
+## Commit Messages
+
+### General Format
+
+The general format of commit messages should be:
+
+```
+<KEYWORD>: <SUMMARY>
+
+<DETAILS>
+
+Related Issues:
+- Fixes #XXX
+- Required By #YYY
+```
+
+`KEYWORD` is only required if applicable (but is always optional).
+
+#### Keywords
+
+One requirement that _is_ in place for commit messages is the usage of keywords in the summary, where applicable. Currently the following keywords are required:
+
+* `deploy`
+  * Commit is for deploy-related purposes, e.g. bumping the application version
+* `minor`
+  * This change is a minor change that is unworthy of being added to the changelog, e.g. fixing a type in the README
+* `test`
+  * The code change is to add a test **only**; no application code is changed, and as such, shouldn't be included in the changelog
+
+These are in place to keep the release change logs are clean. Note that this is not an exhaustive list; other keywords that may be applicable may be used too, e.g. `feature`.
+
+### Length
+
+IP2CR generally tries to follow the 50/72 rule for commit messages: first line is a summary of < 50 characters, then a blank line, then additional details, with each line curtailed at < 72 characters.
+
+Be aware that this is **_not_** a hard requirement; if you need more characters to write a good commit message, use them!
+
+### Example
+
+```
+Feature: Add Support For S3 Public IPs
+
+Add plugin to support finding public IPs associated with S3 buckets.
+
+Related Issues:
+- Fixes #123
+- Required By #456
+```
+
 ## Signed Commits
 
 It's **highly recommended** to [sign your commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits) if you plan on contributing to IP2CR. This will likely be required as part of branch protection rules in the future.
