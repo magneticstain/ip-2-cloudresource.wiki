@@ -2,15 +2,15 @@
 
 Contributions to IP-2-CloudResource are always appreciated! The only requirement is that any contributions follow the guidelines outlined on this page. If not, it's highly likely your contribution will be turned down, or at least required to be fixed first.
 
-# Mission Statement
-
-IP2CR's main tenants are speed and ease-of-use; optimally, a user should be able to correlate an IP address to a cloud resource in an equal, if not less, amount of time than querying a traditional cloud inventory database. Everything that can be reasonably done to support users in doing that should be done.
-
 # Application Overview
 
 IP-2-CloudResource (or IP2CR for short) is an application used to connect a given IP address with its associated cloud resource. The user can provide an IP and IP2CR will enumerate the resources in their cloud account and search through for a matching resource.
 
 The memory and file size footprint is kept small to limit the resource impact of running this software, especially if running at a large scale.
+
+# Mission Statement
+
+IP2CR's main tenants are speed and ease-of-use; optimally, a user should be able to correlate an IP address to a cloud resource in an equal, if not less, amount of time than querying a traditional cloud inventory database. Everything that can be reasonably done to support users in doing that should be done.
 
 # Planning
 
