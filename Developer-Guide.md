@@ -12,13 +12,31 @@ IP-2-CloudResource (or IP2CR for short) is an application used to connect a give
 
 The memory and file size footprint is kept small to limit the resource impact of running this software, especially if running at a large scale.
 
-# Branches
+# Planning
 
-## Active Branches
+## Workflow
 
-IP2CR typically has at least two active branches at any given time: the default branch (`main`) and the release branch (`release-{VERSION}`).
+IP2CR works in a scrum methodology. Work is divided into sprints; these sprints are version-bound, not time-bound as the former seems to fit the development workflow better. Each sprint is created as a milestone, and all issues that are in scope for that version are added to the milestone.
 
-## Naming Conventions
+For large efforts, it's suggested to create an "epic" issue and link the individual work units ("stories") in the summary. This helps better organize features and other large changes, and gives a good summary for feature branches to be linked to.
+
+## Submitting New Issues
+
+Feel free to submit a new issue if you believe you've found a bug in IP2CR, would like to suggest a useful feature, etc. Please make sure the respective templates are used, if applicable.
+
+# Coding Standards
+
+## Branch Standards
+
+### Active Branches
+
+IP2CR typically has at least two active branches at any given time: the default branch (`main`) and the release branch (`release-{NEW_VERSION}`).
+
+### Release Branches
+
+Each patch-level version (e.g. x.y.z) has its own branch. For example, version 1.0.0 can be viewed by switching to the `release-v1.0.0` branch. These branches are not deletable, and are intended to be immutable after being merged to the main branch and released.
+
+### Naming Conventions
 
 All release branches must follow the aforementioned syntax, feature branches must be prefixed with `feature-XX_`, and issue branches prefixed with `issue-XX_`, where `XX` is the issue number.
 
@@ -26,24 +44,6 @@ Examples:
 * `release-v0.0.1`
 * `feature-123_implement-ip-fuzzing`
 * `issue-789_fix-syntax-error-with-ip-cli-flag`
-
-# Submitting New Issues
-
-Feel free to submit a new issue if you believe you've found a bug in IP2CR, would like to suggest a useful feature, or just need general help. Please make sure the respective templates are used.
-
-# Planning Workflow
-
-IP2CR works in a scrum methodology. Work is divided into sprints; these sprints are version-bound, not time-bound as the former seems to fit the development workflow better. Each sprint is created as a milestone, and all issues that are in scope for that version are added to the milestone.
-
-For large efforts, it's suggested to create an "epic" issue and link the individual work units ("stories") in the summary. This helps better organize features and other large changes, and gives a good summary for feature branches to be linked to.
-
-# Style Requirements
-
-## Standards in Use
-
-* Code must comply with golang's [gofmt code style guidelines](https://go.dev/blog/gofmt)
-* In general, [Google's code style guide for Golang](https://google.github.io/styleguide/go) should be followed
-  * Not all code has been written with this in mind and may be in the process of moving towards it
 
 ## Directory Structure
 
@@ -55,9 +55,23 @@ The general directory structure of IP2CR is outlined below, and should be follow
   * `svc/`: any standalone, major feature should have its own package within this directory, e.g. IP Fuzzing
   * `utils/`: any general utility packages, e.g. DNS lookup functionality
 
-## Comments
+## Style Requirements
+
+### Standards in Use
+
+* Code must comply with golang's [gofmt code style guidelines](https://go.dev/blog/gofmt)
+* In general, [Google's code style guide for Golang](https://google.github.io/styleguide/go) should be followed
+  * Not all code has been written with this in mind and may be in the process of moving towards it
+
+### Comments
 
 IP2CR takes a [self-documenting code](https://en.wikipedia.org/wiki/Self-documenting_code) approach to contextual comments. As such, comments should be kept to a minimum. A good way to think about it that comments should be the exception, not the rule.
+
+## Testing Requirements
+
+* All PRs must be submitted with appropriate unit tests, and all new code must have unit tests written for it where possible
+* To test AWS Organizations, you can create two free AWS accounts, [set them up within AWS Organizations with a parent-child relationship](https://docs.aws.amazon.com/accounts/latest/reference/using-orgs.html), and follow [the setup guide](https://github.com/magneticstain/ip-2-cloudresource/wiki/AWS-Organizations-Support-Guide#setup).
+* Codacy calculates the test coverage of the code being modified as the `diff coverage`; this value should be available via the respective status check or inline PR decoration
 
 # Commits
 
@@ -67,7 +81,11 @@ It's **highly recommended** to [sign your commits](https://docs.github.com/en/au
 
 # Pull Requests
 
-## Requirements
+## Submitting Third-Party PRs
+
+If you are looking to contribute to IP2CR and have your code ready to merge, submit a new PR for consideration, making sure to follow the requirements and instructions below.
+
+## Branch Protection and Status Checks
 
 Both `main` and `release` branches require PRs and cannot be committed to directly.
 
@@ -79,25 +97,16 @@ Both `main` and `release` branches require PRs and cannot be committed to direct
   * Codacy (Code Coverage and SAST)
   * Successful builds for both `stable` and `oldstable` versions of Go on all supported OS's
 
-## Submitting Third-Party PRs
+## PR Submission Checklist
 
-If you are looking to contribute to IP2CR and have your code ready to merge, submit a new PR for consideration. You should aim to merge your PR into the latest release branch (see naming conventions above).
+When creating a PR, it's recommended to follow this checklist:
 
-# Testing
+- [ ] Checkout the [current dev release branch](https://github.com/magneticstain/ip-2-cloudresource/wiki/Developer-Guide#active-branches) and create a new branch for your work according to [branch naming conventions](https://github.com/magneticstain/ip-2-cloudresource/wiki/Developer-Guide#naming-conventions)
+- [ ] Write your code and make any other changes, ensuring they confirm to [coding]() and [testing]() requirements
+- [ ] Create a new PR, making sure to configure it to merge your branch into the current dev release branch
+  - [ ] Ensure the template is filled out as completely as possible
 
-* All PRs must be submitted with appropriate unit tests, and all new code must have unit tests written for it where possible
-* To test AWS Organizations, you can create two free AWS accounts, [set them up within AWS Organizations with a parent-child relationship](https://docs.aws.amazon.com/accounts/latest/reference/using-orgs.html), and follow [the setup guide](https://github.com/magneticstain/ip-2-cloudresource/wiki/AWS-Organizations-Support-Guide#setup).
-* Codacy calculates the test coverage of the code being modified as the `diff coverage`; this value should be available via the respective status check or inline PR decoration
-
-# Development Workflow
-
-The following workflow should be followed when committing and merging code.
-
-1. If working on a major issue, create a new feature branch (see above for naming conventions)
-1. Create a new issue branch
-1. Write your code and submit a PR
-1. If accepted, the PR will be merged into the current release branch
-1. Once a release is ready to be cut, a maintainer will merge the release branch into `main` and perform the release steps below
+If all status checks complete successfully, a maintainer will review the PR and merge if accepted
 
 # Releases
 
@@ -105,27 +114,19 @@ The following workflow should be followed when committing and merging code.
 
 [Semantic Versioning](https://semver.org/) is in use.
 
-## Workflow
+## Tagging
 
-* Release is added to "Release" page in Github
-* List of changes are added as changelog
-* Compiled binaries for all supported OS's are attached (in compressed formats) as well as associated checksums and SLSA provenance
-* For large changes, `alpha`, `beta`, and `rc-*` versions may be released
-  * These will be marked as pre-production releases if so
+All releases are tagged in the `main` branch using the version as a value, e.g. `v0.0.1`. These types of tags are only allowed to be pushed by approved maintainers as they will trigger an automatic release.
 
-### Tagging
+## SLSA
 
-All releases are tagged using the version as a value, e.g. `v0.0.1`. These types of tags are only allowed to be pushed by approved maintainers as they will trigger an automatic release.
+With Issue #344, [the SLSA framework](https://slsa.dev/) was implemented with [Level 3 specifications](https://slsa.dev/spec/v1.0/levels#build-l3-hardened-builds) in order to [improve and harden build pipeline security](https://slsa.dev/spec/v1.0/threats-overview). It's recommended to read the docs, but in a nutshell, this means that a metadata file is generated that allows all artifact builds will be cryptographically verifiable.
 
-### SLSA
-
-With Issue #344, [the SLSA framework](https://slsa.dev/) was implemented at [Level 3 specifications](https://slsa.dev/spec/v1.0/levels#build-l3-hardened-builds) in order to [improve and harden build pipeline security](https://slsa.dev/spec/v1.0/threats-overview). It's recommended to read the docs, but in a nutshell, this means that a metadata file is generated that allows all artifact builds will be cryptographically verifiable.
-
-#### How Is The Provenance Generated?
+### How Is The Provenance Generated?
 
 [The provenance file](https://slsa.dev/spec/v1.0/distributing-provenance) is generated post-build using [the slsa-github-generator Github Actions plugin](https://github.com/slsa-framework/slsa-github-generator). This job is run as part of the `release` build workflow.
 
-#### How Is The Provenance Verified?
+### How Is The Provenance Verified?
 
 You can use [the `slsa-verifier` tool](https://github.com/slsa-framework/slsa-verifier?tab=readme-ov-file#artifacts). The docs outline all of the available options, but you can use the bash one-liner below to verify a given release. The one-liner assumes the `slsa-verifier` tool has been installed and is in the current path:
 
