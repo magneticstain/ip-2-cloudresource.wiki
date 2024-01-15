@@ -151,11 +151,12 @@ Both `main` and `release` branches require PRs and cannot be committed to direct
 When creating a PR, it's recommended to follow this checklist:
 
 - [ ] Checkout the [current dev release branch](https://github.com/magneticstain/ip-2-cloudresource/wiki/Developer-Guide#active-branches) and create a new branch for your work according to [branch naming conventions](https://github.com/magneticstain/ip-2-cloudresource/wiki/Developer-Guide#naming-conventions)
-- [ ] Write your code and make any other changes, ensuring they confirm to [coding]() and [testing]() requirements
-- [ ] Create a new PR, making sure to configure it to merge your branch into the current dev release branch
-  - [ ] Ensure the template is filled out as completely as possible
+- [ ] Write your code and make any other changes, ensuring they confirm to [coding](https://github.com/magneticstain/ip-2-cloudresource/wiki/Developer-Guide#coding-standards) and [testing](https://github.com/magneticstain/ip-2-cloudresource/wiki/Developer-Guide#testing-requirements) requirements
+- [ ] Commit and push your changes, using instructions listed in the [commits](https://github.com/magneticstain/ip-2-cloudresource/wiki/Developer-Guide#commits) section
+- [ ] Create a new PR and configure it to merge your branch into the current dev release branch
+  - [ ] Ensure the PR template is filled out as completely as possible
 
-If all status checks complete successfully, a maintainer will review the PR and merge if accepted
+If all status checks complete successfully after submitting, a maintainer will review the PR and merge if accepted. If not, review the causes for failures and resolve them.
 
 # Releases
 
