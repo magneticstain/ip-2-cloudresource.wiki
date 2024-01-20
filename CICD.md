@@ -56,4 +56,4 @@ At a high level, the workflow for a release is:
 1. Build IP2CR for each [supported OS](https://github.com/magneticstain/ip-2-cloudresource?tab=readme-ov-file#os) (e.g. Linux, Mac, Windows) and record their checksums
 1. Generate [the SLSA provinance](https://github.com/magneticstain/ip-2-cloudresource/wiki/Developer-Guide#slsa) for all builds/artifacts
 1. Update [the Homebrew repo](https://github.com/magneticstain/homebrew-ip2cr) with the latest release
-1. Build and upload Docker images of IP2CR to both Docker Hub and GitHub Container Registry
+1. Build and upload Docker images of IP2CR to both [Docker Hub](https://hub.docker.com/r/magneticstain/ip-2-cloudresource) and GitHub Container Registry
