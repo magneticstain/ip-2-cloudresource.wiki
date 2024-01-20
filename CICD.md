@@ -45,7 +45,7 @@ The process is the same for release branches, but the workflows are only ran on 
 
 ## Release
 
-The "Release" workflow does exactly that: it runs the code required to perform official releases of IP2CR. It uses the latest version of [https://goreleaser.com/](Goreleaser)'s workflow under the hood with the `release --clean` arguments to automatically generate a new release.
+The "Release" workflow does exactly that: it runs the code required to perform official releases of IP2CR. It uses the latest version of [Goreleaser](https://goreleaser.com/)'s workflow under the hood with the `release --clean` arguments to automatically generate a new release.
 
 Customizations for goreleaser can be found in the `.goreleaser.yml` config file. Instructions on how to perform a release can be found in the [Developer Guide](https://github.com/magneticstain/ip-2-cloudresource/wiki/Developer-Guide#releases).
 
