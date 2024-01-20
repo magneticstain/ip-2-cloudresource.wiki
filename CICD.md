@@ -41,10 +41,19 @@ Golang Versions: `oldstable`, `stable`
 
 ### Release Branch
 
-The process is the same for release branches, but the workflows are only ran on the latest version of ubuntu using the current `stable` version of golang.
+The process is the same for release branches, but the workflows are only ran on the latest version of Ubuntu using the current `stable` version of golang.
 
 ## Release
 
 The "Release" workflow does exactly that: it runs the code required to perform official releases of IP2CR. It uses the latest version of [https://goreleaser.com/](Goreleaser)'s workflow under the hood with the `release --clean` arguments to automatically generate a new release.
 
 Customizations for goreleaser can be found in the `.goreleaser.yml` config file. Instructions on how to perform a release can be found in the [Developer Guide](https://github.com/magneticstain/ip-2-cloudresource/wiki/Developer-Guide#releases).
+
+### Workflow
+
+At a high level, the workflow for a release is:
+
+1. Build IP2CR for each [supported OS](https://github.com/magneticstain/ip-2-cloudresource?tab=readme-ov-file#os) (e.g. Linux, Mac, Windows) and record their checksums
+1. Generate [the SLSA provinance](https://github.com/magneticstain/ip-2-cloudresource/wiki/Developer-Guide#slsa) for all builds/artifacts
+1. Update [the Homebrew repo](https://github.com/magneticstain/homebrew-ip2cr) with the latest release
+1. Build and upload Docker images of IP2CR to both Docker Hub and GitHub Container Registry
