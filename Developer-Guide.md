@@ -55,6 +55,27 @@ The general directory structure of IP2CR is outlined below, and should be follow
   * `svc/`: any standalone, major feature should have its own package within this directory, e.g. IP Fuzzing
   * `utils/`: any general utility packages, e.g. DNS lookup functionality
 
+## Preferred Coding Logic
+
+### Text Normalization
+
+When you're fetching/ingesting external data that contains strings that are used as keys or references, that data should be normalized **as quickly after ingestion as possible**.
+
+#### Normalization Rules
+
+The following logic should be taken into account when normalizing text (NOTE: not all may apply for all data sources):
+
+| Element | Preference | Alternative |
+| --- | --- | --- |
+| Encoding | `ASCII` | `UTF-8` if required for feature |
+| Character Case | `lowercase` | `N/A` |
+
+#### Example
+
+A good example of this standard is the normalization of service names from AWS's service IP API.
+
+**COMING SOON**
+
 ## Style Requirements
 
 ### Standards in Use
