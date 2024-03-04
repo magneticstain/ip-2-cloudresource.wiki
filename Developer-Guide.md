@@ -233,7 +233,13 @@ The application metadata must be updated for each release. All of these constant
 
 * Update [the APP_ENV value](https://github.com/magneticstain/ip-2-cloudresource/blob/e3f019d07a08d52fff16200f18aa475eb87b7324/main.go#L20) to `production`
 
-#### Update Version in "Commits Since..." Badge
+#### Docs
+
+##### Supported Versions
+
+If needed, update [the "Supported Versions" section of the security policy](https://github.com/magneticstain/ip-2-cloudresource?tab=security-ov-file#supported-versions) to reflect the new version
+
+##### Version in "Commits Since..." Badge
 
 In the README, there is a badge that indicates the number of commits made since a given release. Since we're making a new release, we're need to update that with the version number of the new release. To do that, you can update the version number at the end of the URL.
 
@@ -290,4 +296,3 @@ Once the release has completed successfully, there are a few tasks left in order
 1. Archive all Issues in the "Done" column of [the IP2CR project board](https://github.com/users/magneticstain/projects/4/views/1).
 1. Update [the APP_VER value](https://github.com/magneticstain/ip-2-cloudresource/blob/5fe9b63f28e41cbd7e271f96301321c659abdc28/main.go#L19) to the new version number (e.g. `v1.0.0`)
 1. Update [the APP_ENV value](https://github.com/magneticstain/ip-2-cloudresource/blob/e3f019d07a08d52fff16200f18aa475eb87b7324/main.go#L20) to  `development`
-1. If needed, update [the "Supported Versions" section of the security policy](https://github.com/magneticstain/ip-2-cloudresource?tab=security-ov-file#supported-versions) to reflect the new version
