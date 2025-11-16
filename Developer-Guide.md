@@ -231,7 +231,7 @@ Review and fix/triage any remaining findings within developer tools used with IP
 
 The application metadata must be updated for each release. All of these constants should be in `main.go`.
 
-* Update [the APP_ENV value](https://github.com/magneticstain/ip-2-cloudresource/blob/e3f019d07a08d52fff16200f18aa475eb87b7324/main.go#L20) to `production`
+* Update [the APP_ENV value](https://github.com/search?q=repo%3Amagneticstain%2Fip-2-cloudresource%20APP_ENV&type=code) to `production`
 
 #### Docs
 
