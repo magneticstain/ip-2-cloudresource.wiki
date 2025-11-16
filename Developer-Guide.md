@@ -271,18 +271,10 @@ After merging to `main`, all DependencyBot Pull Requests to update application d
 
 Initiating a release of IP2CR is relatively simple: we just add a version tag and push. Then CI/CD takes care of the rest.
 
-You can use this on-liner and enter the version number to easily execute the needed `git` commands:
+You can use this (ZSH) on-liner and enter the version number to easily execute the needed `git` commands (uses signed tags):
 
 ```bash
-read -p "VERSION (e.g. v1.0.0): " APP_VER && \
-  git tag "${APP_VER}" && \
-  git push origin --tags
-```
-
-If you use [signed commits/tags](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-tags):
-
-```bash
-read -p "VERSION (e.g. v1.0.0): " APP_VER && \
+vared -p "VERSION (e.g. v1.0.0): " -c APP_VER && \
   git tag -s -m "Release of ${APP_VER}" "${APP_VER}" && \
   git push origin --tags
 ```
