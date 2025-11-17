@@ -279,7 +279,9 @@ Initiating a release of IP2CR is relatively simple: we just add a version tag an
 You can use this (ZSH) on-liner and enter the version number to easily execute the needed `git` commands (uses signed tags):
 
 ```bash
-vared -p "VERSION (e.g. v1.0.0): " -c APP_VER && \
+git checkout main && \
+  git pull && \
+  vared -p "VERSION (e.g. v1.0.0): " -c APP_VER && \
   git tag -s -m "Release of ${APP_VER}" "${APP_VER}" && \
   git push origin --tags
 ```
