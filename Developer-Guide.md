@@ -112,7 +112,7 @@ Related Issues:
 - Required By #YYY
 ```
 
-`KEYWORD` is only required if applicable (but is always optional).
+`KEYWORD` is only required if applicable.
 
 #### Keywords
 
