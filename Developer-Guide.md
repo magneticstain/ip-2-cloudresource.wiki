@@ -223,15 +223,20 @@ You should see a `PASS` or `FAIL` message displayed once verification is complet
 
 Before deploying a release of IP2CR, there's some prep work that must be done first.
 
+#### Release Branch
+
+Create a new release branch using the naming conventions described at the top of this document (e.g. `release-v1.0.0`).
+
 #### Tool Review
 
 Review and fix/triage any remaining findings within developer tools used with IP2CR, including Rollbar, and Codacy.
 
 #### App Metadata
 
-The application metadata must be updated for each release. All of these constants should be in `main.go`.
+The application metadata must be updated for each release. All of these constants should be in `app.go`.
 
-* Update [the APP_ENV value](https://github.com/search?q=repo%3Amagneticstain%2Fip-2-cloudresource%20APP_ENV&type=code) to `production`
+1. Update [the APP_VER value](https://github.com/search?q=repo%3Amagneticstain%2Fip-2-cloudresource%20APP_VER&type=code) to the new version number (e.g. `v1.0.0`)
+1. Update [the APP_ENV value](https://github.com/search?q=repo%3Amagneticstain%2Fip-2-cloudresource%20APP_ENV&type=code) to  `production`
 
 #### Docs
 
@@ -283,8 +288,6 @@ vared -p "VERSION (e.g. v1.0.0): " -c APP_VER && \
 
 Once the release has completed successfully, there are a few tasks left in order to prepare for the next release.
 
-1. Create a new release branch using the naming conventions described at the top of this document (e.g. `release-v1.0.0`)
 1. Close the milestone for the current release and create a new one for the next release
-1. Archive all Issues in the "Done" column of [the IP2CR project board](https://github.com/users/magneticstain/projects/4/views/1).
-1. Update [the APP_VER value](https://github.com/magneticstain/ip-2-cloudresource/blob/5fe9b63f28e41cbd7e271f96301321c659abdc28/main.go#L19) to the new version number (e.g. `v1.0.0`)
-1. Update [the APP_ENV value](https://github.com/magneticstain/ip-2-cloudresource/blob/e3f019d07a08d52fff16200f18aa475eb87b7324/main.go#L20) to  `development`
+1. Archive all Issues in the "Done" column of [the IP2CR project board](https://github.com/users/magneticstain/projects/4/views/1)
+1. Update [the APP_ENV value](https://github.com/search?q=repo%3Amagneticstain%2Fip-2-cloudresource%20APP_ENV&type=code) to `development`
