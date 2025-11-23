@@ -262,11 +262,7 @@ to `v1.0.1`:
 
 #### Dependency Update
 
-After merging to `main`, all DependencyBot Pull Requests to update application dependencies should be merged, tested, and closed to ensure that IP2CR has the most up-to-date dependencies included with it upon release.
-
-#### Release Branch
-
-Create a new release branch using the naming conventions described at the top of this document (e.g. `release-v1.0.0`). This will create a code "snapshot" for the future, should we need to back-port patches to this version.
+Next, all DependencyBot Pull Requests to update application dependencies should be merged, tested, and closed to ensure that IP2CR has the most up-to-date dependencies included with it upon release.
 
 ### Deploy Release
 
@@ -275,9 +271,10 @@ Initiating a release of IP2CR is relatively simple: we just add a version tag an
 You can use this (ZSH) on-liner and enter the version number to easily execute the needed `git` commands (uses signed tags):
 
 ```bash
-git checkout main && \
+vared -p "VERSION (e.g. v1.0.0): " -c APP_VER && \
+  git checkout main && \
   git pull && \
-  vared -p "VERSION (e.g. v1.0.0): " -c APP_VER && \
+  git checkout -b "release-${APP_VER}" && \
   git tag -s -m "Release of ${APP_VER}" "${APP_VER}" && \
   git push origin --tags
 ```
