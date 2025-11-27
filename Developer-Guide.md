@@ -276,6 +276,7 @@ vared -p "VERSION (e.g. v1.0.0): " -c APP_VER && \
   git pull && \
   git checkout -b "release-${APP_VER}" && \
   git tag -s -m "Release of ${APP_VER}" "${APP_VER}" && \
+  git push --set-upstream origin "release-${APP_VER}" && \
   git push origin --tags && \
   git checkout main && \
   git pull
